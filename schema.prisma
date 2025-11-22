@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id                Int     @id @default(autoincrement())
+  full_name         String
+  email             String
+  phone             String?
+  country_of_interest String?
+  preferred_date_time String?
+  message           String?
+  source            String?
+  created_at        DateTime @default(now())
+}
+
+model BlogPost {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique
+  title      String
+  excerpt    String?
+  content    String
+  author     String?
+  published  Boolean  @default(false)
+  published_at DateTime?
+}
